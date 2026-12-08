@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#102520">
+  <title>悠然釣境 — 自然系休閒釣魚遊戲</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/game-hud.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 遊戲主畫布：不論在主頁面或垂釣中皆持續繪製自然湖景動態 -->
+    <canvas id="game-canvas" aria-label="悠然釣境湖泊場景"></canvas>
+
+    <!-- 主頁面（開始畫面） -->
+    <section id="start-screen" class="start-screen" aria-label="遊戲主頁面">
+      <div class="start-card">
+        <div class="start-badge">自然沉浸式網頁垂釣體驗</div>
+        <h1 class="start-title">悠然釣境</h1>
+        <p class="start-subtitle">湖光山色 · 靜候魚訊</p>
+        <p class="start-desc">
+          感受微風與水波漣漪，掌握拋竿力道與魚線張力，<br>
+          在靜謐湖畔享受真實而富節奏感的垂釣時光。
+        </p>
+
+        <div class="start-actions">
+          <button id="btn-start-game" class="btn-primary btn-large" type="button">
+            開始垂釣
+          </button>
+          <button id="btn-start-tutorial" class="btn-secondary" type="button">
+            操作教學
+          </button>
+        </div>
+
+        <div class="start-footer-bar">
+          <div class="quality-switch" role="group" aria-label="畫面品質設定">
+            <span class="quality-label">畫質設定</span>
+            <button class="quality-btn" data-quality="low" type="button">低</button>
+            <button class="quality-btn" data-quality="medium" type="button">中</button>
+            <button class="quality-btn is-active" data-quality="high" type="button">高</button>
+          </div>
+          <div class="start-controls-hint">
+            <span>桌機：滑鼠 / 空白鍵</span>
+            <span>手機：長按螢幕操作</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 遊戲進行中精簡浮動 HUD -->
+    <div id="game-hud" class="game-hud is-hidden" aria-hidden="true">
+      <header class="top-hud">
+        <div class="hud-left">
+          <div class="hud-pill location-pill" title="目前釣魚地點">
+            <span class="pill-dot"></span>
+            <span id="hud-location-name">晨曦微光池</span>
+          </div>
+          <div class="hud-pill gear-pill" title="目前釣具">
+            <span id="hud-rod-name">竹製入門竿</span>
+            <span class="pill-divider">·</span>
+            <span id="hud-bait-name">麵糰餌</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-pill stat-pill" title="已捕獲魚數">
+            <span class="stat-label">魚獲</span>
+            <span id="hud-catch-count" class="stat-value">0</span>
+          </div>
+          <div class="hud-pill stat-pill stat-pill-gold" title="累積金幣">
+            <span class="stat-label">金幣</span>
+            <span id="hud-coins" class="stat-value">0</span>
+          </div>
+          <button id="btn-hud-quality" class="btn-pill-action" type="button" title="切換畫質設定">
+            畫質：高
+          </button>
+          <button id="btn-hud-tutorial" class="btn-pill-action" type="button" title="查看操作教學">
+            教學
+          </button>
+          <button id="btn-back-home" class="btn-icon" type="button" title="返回主畫面" aria-label="返回主畫面">
+            ⌂
+          </button>
+        </div>
+      </header>
+
+      <!-- 頂部不遮蔽畫面的精簡狀態提示 -->
+      <div class="status-banner-wrap">
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+          長按下方操作鈕或空白鍵蓄力，放開即可拋竿
+        </div>
+      </div>
+
+      <!-- 中央下方動態儀表（僅於蓄力或搏鬥階段出現，平時完全隱藏不擋湖景） -->
+      <div class="center-meters">
+        <!-- 拋竿蓄力條 -->
+        <div id="power-gauge-wrap" class="power-gauge-wrap is-hidden">
+          <div class="gauge-header">
+            <span>拋竿力道</span>
+            <span id="power-value-text">0%</span>
+          </div>
+          <div class="power-track">
+            <div class="power-sweet-zone" title="理想落點區間"></div>
+            <div id="power-fill" class="power-fill"></div>
+          </div>
+        </div>
+
+        <!-- 搏鬥張力與魚體力儀表板 -->
+        <div id="fight-hud" class="fight-hud is-hidden">
+          <div class="fight-card">
+            <div class="fight-fish-header">
+              <span id="fight-fish-hint" class="fight-fish-hint">保持張力於安全區穩定收線</span>
+              <span id="fight-distance-text" class="fight-distance">距離 18.0 公尺</span>
+            </div>
+
+            <div class="meter-row">
+              <div class="meter-label-row">
+                <span>魚兒體力</span>
+                <span id="stamina-text">100%</span>
+              </div>
+              <div class="meter-track">
+                <div id="stamina-fill" class="stamina-fill"></div>
+              </div>
+            </div>
+
+            <div class="meter-row">
+              <div class="meter-label-row">
+                <span>魚線張力</span>
+                <span id="tension-status-text" class="tension-status">平穩</span>
+              </div>
+              <div class="meter-track tension-track">
+                <div class="tension-zone-low" title="過鬆容易脫鉤"></div>
+                <div class="tension-zone-safe" title="安全收線區"></div>
+                <div class="tension-zone-high" title="過高容易斷線"></div>
+                <div id="tension-fill" class="tension-fill"></div>
+                <div id="tension-needle" class="tension-needle"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部單一核心控制區（大拇指友善、極低遮蔽） -->
+      <footer class="bottom-controls">
+        <button id="main-action-btn" class="action-btn state-idle" type="button">
+          <span id="action-btn-title" class="action-btn-title">長按拋竿</span>
+          <span id="action-btn-sub" class="action-btn-sub">長按蓄力後放開拋出</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- 基礎遊戲教學彈窗 -->
+    <div id="tutorial-modal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+      <div class="modal-card tutorial-card">
+        <div class="modal-top-row">
+          <h2 id="tutorial-title" class="modal-title-left">垂釣操作教學</h2>
+          <button id="btn-close-tutorial" class="btn-close" type="button" aria-label="關閉教學">✕</button>
+        </div>
+
+        <div class="tutorial-steps">
+          <div class="tutorial-step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h3>蓄力拋竿</h3>
+              <p>長按「長按拋竿」按鈕、湖面或鍵盤「空白鍵」累積力道，到達理想區間後放開即可拋出浮標。</p>
+            </div>
+          </div>
+          <div class="tutorial-step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h3>把握提竿時機</h3>
+              <p>浮標落水後靜待魚訊。當浮標劇烈晃動下沉並出現「立即提竿」警示時，請在限時內點擊或按空白鍵提竿！</p>
+            </div>
+          </div>
+          <div class="tutorial-step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h3>張力控制與搏鬥</h3>
+              <p>長按收線會提高魚線張力並消耗魚兒體力；遇魚掙扎衝刺時張力會飆升，請適時「放開洩力」，避免紅色過載斷線或過鬆脫鉤。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tutorial-platform-tip">
+          支援 Windows 電腦（滑鼠左鍵 / 空白鍵）與手機觸控（單指長按操作鈕或水面）。
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-tutorial-ok" class="btn-primary" type="button">我明白了，開始釣魚</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 捕獲 / 失敗結算彈窗（依稀有度呈現不同光彩特效） -->
+    <div id="result-modal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div id="result-card" class="modal-card result-card">
+        <div id="result-badge" class="result-rarity-badge">普通</div>
+        <h2 id="result-title" class="result-title">成功捕獲！</h2>
+        <p id="result-subtitle" class="result-subtitle">魚兒順利拉上岸了</p>
+
+        <!-- 魚類外型展示區 -->
+        <div id="result-fish-preview-box" class="result-fish-preview-box">
+          <canvas id="result-fish-canvas" class="result-fish-canvas"></canvas>
+          <span id="result-record-tag" class="result-record-tag is-hidden">新紀錄！</span>
+        </div>
+
+        <div id="result-details" class="result-details">
+          <div class="detail-box">
+            <span class="detail-label">魚種名稱</span>
+            <strong id="result-species" class="detail-value">—</strong>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">稀有度</span>
+            <strong id="result-rarity" class="detail-value">—</strong>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">體長 / 重量</span>
+            <strong id="result-measure" class="detail-value">—</strong>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">預估價值 / 經驗</span>
+            <strong id="result-reward" class="detail-value detail-gold">—</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-result-continue" class="btn-primary" type="button">繼續垂釣</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 依相依順序載入原生模組（支援直接靜態開啟與 GitHub Pages 部署） -->
+  <script defer src="js/config/game-config.js"></script>
+  <script defer src="js/systems/scene-renderer.js"></script>
+  <script defer src="js/systems/fishing-engine.js"></script>
+  <script defer src="js/ui/ui-manager.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

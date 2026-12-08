@@ -1,0 +1,70 @@
+/* ==========================================================================
+   responsive.css — Windows 桌機與 iOS / Android 手機直橫向響應式適配
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .game-hud {
+    padding: max(10px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom)) 12px;
+  }
+
+  .top-hud {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hud-pill,
+  .btn-pill-action {
+    padding: 5px 10px;
+    font-size: 0.76rem;
+  }
+
+  .gear-pill {
+    display: none;
+  }
+
+  .status-banner {
+    font-size: 0.8rem;
+    padding: 6px 13px;
+    max-width: 92vw;
+  }
+
+  .action-btn {
+    width: min(250px, 80vw);
+    min-height: 58px;
+  }
+
+  .start-card {
+    padding: 26px 20px 22px;
+  }
+}
+
+/* 手機橫向矮螢幕適配 */
+@media (max-height: 520px) {
+  .start-card {
+    padding: 18px 22px;
+  }
+
+  .start-desc {
+    margin: 10px 0 14px;
+    font-size: 0.84rem;
+  }
+
+  .start-footer-bar {
+    margin-top: 14px;
+    padding-top: 10px;
+  }
+
+  .status-banner-wrap {
+    margin-top: 2px;
+  }
+
+  .fight-card {
+    padding: 10px 13px;
+  }
+
+  .action-btn {
+    min-height: 48px;
+    padding: 6px 16px;
+  }
+}

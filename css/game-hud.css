@@ -1,0 +1,400 @@
+/* ==========================================================================
+   game-hud.css — 精簡浮動式垂釣介面（最大化保留湖畔視野）
+   ========================================================================== */
+
+.game-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+.top-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-pill,
+.btn-pill-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.btn-pill-action {
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn-pill-action:hover {
+  border-color: var(--border-gold);
+  background: rgba(24, 54, 46, 0.88);
+}
+
+.pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px var(--accent-emerald);
+}
+
+.gear-pill {
+  color: var(--text-secondary);
+}
+
+.pill-divider {
+  opacity: 0.45;
+}
+
+.stat-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-pill-gold {
+  border-color: rgba(217, 164, 65, 0.35);
+}
+
+.stat-pill-gold .stat-value {
+  color: var(--accent-gold-bright);
+}
+
+.btn-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-glass);
+  color: var(--text-primary);
+  font-size: 1rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon:hover {
+  background: rgba(24, 54, 46, 0.88);
+  border-color: var(--border-gold);
+}
+
+/* 精簡狀態提示 */
+.status-banner-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.status-banner {
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 27, 23, 0.66);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(6px);
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  text-align: center;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.status-banner.is-biting {
+  background: rgba(190, 92, 22, 0.88);
+  border-color: #ffd37d;
+  color: #fff9eb;
+  font-weight: 800;
+  transform: scale(1.04);
+  animation: pulse-banner 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-banner {
+  from {
+    box-shadow: 0 0 10px rgba(240, 194, 101, 0.35);
+  }
+  to {
+    box-shadow: 0 0 24px rgba(240, 194, 101, 0.78);
+  }
+}
+
+.center-meters {
+  margin-top: auto;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 拋竿蓄力條 */
+.power-gauge-wrap {
+  width: min(310px, 84vw);
+  padding: 11px 15px;
+  border-radius: var(--radius-md);
+  background: var(--surface-glass);
+  border: 1px solid var(--border-gold);
+  backdrop-filter: blur(8px);
+}
+
+.gauge-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.power-track {
+  position: relative;
+  height: 13px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.power-sweet-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 65%;
+  width: 25%;
+  background: rgba(255, 255, 255, 0.14);
+  border-left: 1px dashed rgba(255, 230, 160, 0.65);
+  border-right: 1px dashed rgba(255, 230, 160, 0.65);
+}
+
+.power-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #4db389 0%, #e5b352 70%, #e06a4b 100%);
+}
+
+/* 搏鬥張力與魚體力面板 */
+.fight-hud {
+  width: min(390px, 92vw);
+}
+
+.fight-card {
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  background: rgba(12, 29, 25, 0.80);
+  border: 1px solid var(--border-gold);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-soft);
+}
+
+.fight-fish-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+  font-size: 0.82rem;
+}
+
+.fight-fish-hint {
+  font-weight: 700;
+  color: var(--accent-gold-bright);
+}
+
+.fight-fish-hint.is-surging {
+  color: #ff8c7a;
+}
+
+.fight-distance {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-row + .meter-row {
+  margin-top: 9px;
+}
+
+.meter-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.tension-status.status-safe {
+  color: #7ee3b4;
+  font-weight: 700;
+}
+
+.tension-status.status-low {
+  color: #9dc6d8;
+  font-weight: 700;
+}
+
+.tension-status.status-danger {
+  color: #ff8078;
+  font-weight: 700;
+}
+
+.meter-track {
+  position: relative;
+  height: 13px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.stamina-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #4b9fd4, #65d6a6);
+}
+
+.tension-zone-low {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 15%;
+  background: rgba(88, 180, 201, 0.25);
+}
+
+.tension-zone-safe {
+  position: absolute;
+  inset: 0 auto 0 28%;
+  width: 52%;
+  background: rgba(62, 168, 124, 0.26);
+  border-left: 1px solid rgba(126, 227, 180, 0.35);
+  border-right: 1px solid rgba(126, 227, 180, 0.35);
+}
+
+.tension-zone-high {
+  position: absolute;
+  inset: 0 0 0 85%;
+  background: rgba(217, 83, 79, 0.32);
+}
+
+.tension-fill {
+  position: relative;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #58b4c9 0%, #48b884 45%, #e5b352 76%, #e05650 100%);
+  opacity: 0.85;
+}
+
+.tension-needle {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: 0%;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+}
+
+/* 底部操作鈕 */
+.bottom-controls {
+  display: flex;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.action-btn {
+  width: min(260px, 78vw);
+  min-height: 60px;
+  padding: 9px 20px;
+  border-radius: var(--radius-pill);
+  border: 2px solid rgba(255, 234, 188, 0.55);
+  background: linear-gradient(180deg, rgba(226, 173, 72, 0.95), rgba(181, 124, 34, 0.96));
+  color: #191309;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.action-btn:active,
+.action-btn.is-pressed {
+  transform: scale(0.96);
+}
+
+.action-btn.state-waiting {
+  background: linear-gradient(180deg, rgba(40, 82, 72, 0.9), rgba(24, 53, 47, 0.94));
+  border-color: rgba(164, 212, 195, 0.45);
+  color: var(--text-primary);
+}
+
+.action-btn.state-biting {
+  background: linear-gradient(180deg, #ff9947, #d95d1e);
+  border-color: #ffe3a8;
+  color: #fffdf7;
+  animation: btn-urgent 0.4s ease-in-out infinite alternate;
+}
+
+.action-btn.state-fighting {
+  background: linear-gradient(180deg, #45a382, #256e54);
+  border-color: rgba(173, 240, 212, 0.7);
+  color: #f6fffb;
+}
+
+.action-btn.state-disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+
+@keyframes btn-urgent {
+  from {
+    transform: scale(1);
+    box-shadow: 0 0 12px rgba(255, 153, 71, 0.45);
+  }
+  to {
+    transform: scale(1.04);
+    box-shadow: 0 0 26px rgba(255, 180, 90, 0.85);
+  }
+}
+
+.action-btn-title {
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.action-btn-sub {
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
