@@ -18,18 +18,21 @@
     <!-- 主頁面（開始畫面） -->
     <section id="start-screen" class="start-screen" aria-label="遊戲主頁面">
       <div class="start-card">
-        <div class="edition">FISHING PARADISE · V1.4.1</div>
-        <div class="start-badge">自然沉浸式網頁垂釣體驗</div>
+        <div class="edition">FISHING PARADISE · V1.5</div>
+        <div class="start-badge">湖泊垂釣 × 海洋魚獵原型</div>
         <h1 class="start-title">悠然釣境</h1>
-        <p class="start-subtitle">湖光山色 · 靜候魚訊</p>
+        <p class="start-subtitle">湖畔靜釣 · 潛海魚獵</p>
         <p class="start-desc">
-          感受微風與水波漣漪，掌握拋竿力道與魚線張力，<br>
-          在靜謐湖畔享受真實而富節奏感的垂釣時光。
+          保留你喜歡的湖泊垂釣玩法，並加入第一版「海洋魚獵原型」。<br>
+          你現在可以在同一款遊戲中，選擇靜待魚訊，或潛入海中用魚槍狩獵。
         </p>
 
         <div class="start-actions">
           <button id="btn-start-game" class="btn-primary btn-large" type="button">
-            開始垂釣
+            湖泊垂釣
+          </button>
+          <button id="btn-start-spearfishing" class="btn-primary btn-large" type="button">
+            海洋魚獵原型
           </button>
           <button id="btn-start-tutorial" class="btn-secondary" type="button">
             操作教學
@@ -45,7 +48,7 @@
           </div>
           <div class="start-controls-hint">
             <span>桌機：滑鼠 / 空白鍵</span>
-            <span>手機：長按螢幕操作</span>
+            <span>手機：垂釣長按 / 魚獵點擊發射</span>
           </div>
         </div>
       </div>
@@ -56,6 +59,7 @@
       <header class="top-hud">
         <div class="hud-left">
           <div class="hud-brand"><strong>悠然釣境</strong><small>FISHING PARADISE</small></div>
+          <div id="hud-mode-tag" class="hud-pill location-pill">湖泊垂釣</div>
           <div class="hud-pill location-pill" title="目前釣魚地點">
             <span class="pill-dot"></span>
             <span id="hud-location-name">晨曦微光池</span>
@@ -69,14 +73,15 @@
 
         <div class="hud-right">
           <div class="hud-pill stat-pill" title="已捕獲魚數">
-            <span class="stat-label">魚籠</span>
+            <span id="hud-left-stat-label" class="stat-label">魚籠</span>
             <span id="hud-catch-count" class="stat-value">0</span>
           </div>
           <div class="hud-pill stat-pill stat-pill-gold" title="累積金幣">
-            <span class="stat-label">金幣</span>
+            <span id="hud-right-stat-label" class="stat-label">金幣</span>
             <span id="hud-coins" class="stat-value">0</span>
           </div>
           <button id="btn-view" class="btn-pill-action" type="button">視角：水面</button>
+          <button id="btn-mode-help" class="btn-pill-action" type="button">模式說明</button>
           <button id="btn-shop" class="btn-pill-action" type="button">釣具商店</button>
           <button id="btn-collection" class="btn-pill-action" type="button">圖鑑 / 魚籠</button>
           <details class="hud-settings"><summary aria-label="更多設定">⋯</summary><div class="settings-panel"><button id="btn-hud-quality" class="btn-pill-action" type="button" title="切換畫質設定">
@@ -245,6 +250,7 @@
   <script defer src="js/systems/fish-renderer.js"></script>
   <script defer src="js/systems/scene-renderer.js"></script>
   <script defer src="js/systems/fishing-engine.js"></script>
+  <script defer src="js/systems/spearfishing-engine.js"></script>
   <script defer src="js/ui/ui-manager.js"></script>
   <script defer src="js/main.js"></script>
 <dialog id="collection-dialog"><div class="collection-header"><h2>湖畔收藏</h2><button id="close-collection" type="button">關閉</button></div><div id="collection-content"></div></dialog>

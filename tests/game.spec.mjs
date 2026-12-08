@@ -73,7 +73,7 @@ const capture = async (page, info, name) => {
 };
 
 test('首頁、湖面遮蔽、三視角、設定與實際截圖', async ({page},info) => {
-  await expect(page.locator('.edition')).toContainText('V1.4.1');
+  await expect(page.locator('.edition')).toContainText('V1.5');
   await expect(page.locator('#start-screen')).toBeVisible();
   await expect.poll(async () => (await draws(page)).above).toBeGreaterThan(0);
   expect(await draws(page)).toMatchObject({underwater:0,fish:0});
@@ -245,4 +245,53 @@ test('四種魚紋理完整可解碼，圖鑑未解鎖剪影有實際像素', as
     return pixels.some((value,index)=>index%4===3&&value>0);
   }));
   expect(nonEmpty).toEqual([true,true,true,true]);
+});
+
+test('海洋魚獵：實際滑鼠或觸控命中、結算截圖、湖泊存檔獨立', async ({page,isMobile},info) => {
+  await start(page);
+  const initial = await save(page);
+  expect(initial).not.toBeNull();
+  const home = async () => {
+    await page.locator('.hud-settings summary').click();
+    await page.locator('#btn-back-home').click();
+    await expect(page.locator('#start-screen')).toBeVisible();
+  };
+  await home();
+  await page.locator('#btn-start-spearfishing').click();
+  await expect(title(page)).toHaveText('發射魚槍');
+  await expect(page.locator('#btn-shop')).toBeHidden();
+  await expect(page.locator('#btn-collection')).toBeHidden();
+  await expect(page.locator('#hud-catch-count')).toHaveText('0');
+  await expect(page.locator('#hud-coins')).toHaveText('100%');
+  await page.clock.runFor(850);
+  expect(Number((await page.locator('#hud-coins').innerText()).replace('%',''))).toBeLessThan(100);
+  await capture(page,info,'ocean');
+  for (let attempt=0; attempt<8; attempt++) {
+    if (await page.locator('#result-modal').isVisible()) break;
+    const point = await page.evaluate(i => {
+      const rect = document.querySelector('#game-canvas').getBoundingClientRect();
+      const options = window.__observe().spearFishPositions.map(f => [rect.left+f.x,rect.top+f.y]).filter(([x,y]) =>
+        document.elementFromPoint(x,y)?.id === 'game-canvas');
+      return options[i % options.length] || null;
+    },attempt);
+    expect(point,'可見且未被 HUD 遮住的遊戲內魚群').not.toBeNull();
+    const previous = await page.evaluate(() => window.__observe().spear.shots);
+    if (isMobile) await page.touchscreen.tap(...point);
+    else await page.mouse.click(...point);
+    const current = await page.evaluate(() => window.__observe().spear.shots);
+    expect(current).toBe(previous+1);
+    await page.clock.runFor(1500);
+  }
+  await expect(page.locator('#result-modal')).toBeVisible();
+  await expect(page.locator('#hud-catch-count')).toHaveText('1');
+  await expect(page.locator('#btn-result-continue')).toHaveText('繼續魚獵');
+  await expect(page.locator('#btn-sell-catch')).toBeHidden();
+  await capture(page,info,'ocean-catch');
+  await page.locator('#btn-result-continue').click();
+  await expect(page.locator('#result-modal')).toBeHidden();
+  await home();
+  await start(page);
+  await expect(page.locator('#btn-shop')).toBeVisible();
+  await expect(page.locator('#btn-view')).toHaveText('視角：水面');
+  expect(await save(page)).toEqual(initial);
 });

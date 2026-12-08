@@ -40,3 +40,7 @@ npm test
 - Python 版原測試及結果保留於 tests，原始文件存於 docs/upstream/v1.4.1；Python 版不是 CI，也不能用來證明原生存檔。新驗收記錄見 TEST_REPORT.md。
 - V1.4.1 現行魚／景素材目錄為 assets/fish、assets/images。原 assets/game 管理目錄留作未來擴充；不要任意移動檔案或改畫風。
 - 手機試玩專用部署只放遊戲 HTML、CSS、JS 與遊戲素材；不帶測試資料或修改 GitHub Pages。存檔按網站隔離，正式站與試玩不共用。
+
+## V1.5 測試及交接
+
+`npm test` 覆蓋原有湖泊玩法及獨立海洋原型；`npm run test:screenshots` 只執行含截圖的遊戲情境。上游已封存於 `docs/upstream/v1.5/`（其中 Python 腳本僅作為來源參考，日常開發用 Node Playwright）。正式網站與私人預覽分離，CI 不做部署。

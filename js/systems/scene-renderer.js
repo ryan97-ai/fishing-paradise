@@ -25,6 +25,7 @@
 
       this.quality = FP.QUALITY_PRESETS.high;
       this.viewMode = FP.VIEW_MODES.SURFACE;
+      this.environment = 'lake';
 
       // 動態粒子與環境物件
       this.ripples = [];
@@ -62,6 +63,13 @@
 
     setQuality(qualityKey) {
       this.quality = FP.QUALITY_PRESETS[qualityKey] || FP.QUALITY_PRESETS.high;
+      this.cacheDirty = true;
+    }
+
+    setEnvironment(environment) {
+      if (environment !== 'lake' && environment !== 'ocean') return;
+      if (environment === this.environment) return;
+      this.environment = environment;
       this.cacheDirty = true;
     }
 
@@ -271,7 +279,16 @@
       const waterY = this.getWaterY();
       ctx.clearRect(0, 0, w, h);
 
-      if (this.viewMode === FP.VIEW_MODES.SURFACE) {
+      if (this.environment === "ocean") {
+        if (this.viewMode === FP.VIEW_MODES.SURFACE) {
+          this._drawOceanSurfaceBackdrop(ctx, w, h);
+        } else if (this.viewMode === FP.VIEW_MODES.UNDERWATER) {
+          this._drawOceanUnderwaterBackdrop(ctx, w, h, waterY);
+        } else {
+          this._drawOceanSurfaceBackdrop(ctx, w, waterY + 18);
+          this._drawOceanUnderwaterBackdrop(ctx, w, h, waterY);
+        }
+      } else if (this.viewMode === FP.VIEW_MODES.SURFACE) {
         if (this.assets.above.loaded) {
           this._drawCoverImage(ctx, this.assets.above.img, 0, 0, w, h, 0, 1);
         } else {
@@ -922,6 +939,74 @@
         x: mt * mt * x0 + 2 * mt * t * cx + t * t * x1,
         y: mt * mt * y0 + 2 * mt * t * cy + t * t * y1
       };
+    }
+
+
+    _drawOceanSurfaceBackdrop(ctx, w, h) {
+      const sky = ctx.createLinearGradient(0, 0, 0, h * 0.54);
+      sky.addColorStop(0, '#5aa3d0');
+      sky.addColorStop(0.58, '#9dd8ef');
+      sky.addColorStop(1, '#eef4fb');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+      const sea = ctx.createLinearGradient(0, h * 0.52, 0, h);
+      sea.addColorStop(0, '#1f87a7');
+      sea.addColorStop(1, '#0c445c');
+      ctx.fillStyle = sea;
+      ctx.fillRect(0, h * 0.52, w, h * 0.48);
+      ctx.fillStyle = 'rgba(255,255,255,0.16)';
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        const y = h * (0.18 + i * 0.05);
+        ctx.ellipse(w * (0.12 + i * 0.16), y, 68 + i * 9, 12 + i, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    _drawOceanUnderwaterBackdrop(ctx, w, h, waterY) {
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#7ed8ec');
+      g.addColorStop(0.14, '#4eb7d7');
+      g.addColorStop(0.56, '#147da5');
+      g.addColorStop(1, '#073f5f');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      const floor = ctx.createLinearGradient(0, h * 0.76, 0, h);
+      floor.addColorStop(0, 'rgba(227, 204, 150, 0.15)');
+      floor.addColorStop(1, 'rgba(164, 132, 89, 0.68)');
+      ctx.fillStyle = floor;
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.82);
+      ctx.bezierCurveTo(w * 0.22, h * 0.74, w * 0.46, h * 0.88, w * 0.7, h * 0.8);
+      ctx.bezierCurveTo(w * 0.84, h * 0.76, w * 0.94, h * 0.84, w, h * 0.79);
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fill();
+
+      for (let i = 0; i < 7; i++) {
+        const x = w * (0.08 + i * 0.14);
+        const y = h * (0.83 + (i % 3) * 0.012);
+        ctx.fillStyle = i % 2 ? 'rgba(242, 140, 89, 0.7)' : 'rgba(171, 80, 126, 0.75)';
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.bezierCurveTo(x - 20, y - 36, x - 9, y - 60, x, y - 42);
+        ctx.bezierCurveTo(x + 8, y - 62, x + 22, y - 30, x + 9, y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = 'rgba(35, 112, 78, 0.58)';
+        ctx.fillRect(x - 2, y - 26, 4, 28);
+      }
+
+      for (let i = 0; i < 4; i++) {
+        const rx = w * (0.18 + i * 0.2);
+        const ry = h * (0.82 + (i % 2) * 0.03);
+        ctx.fillStyle = 'rgba(62, 92, 115, 0.58)';
+        ctx.beginPath();
+        ctx.ellipse(rx, ry, 38 + i * 10, 20 + i * 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     _drawFallbackAbove(ctx, w, waterY) {
