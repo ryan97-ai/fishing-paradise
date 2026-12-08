@@ -19,7 +19,7 @@ createServer(async (req, res) => {
     const relative = path.startsWith(prefix) ? path.slice(prefix.length) || 'index.html' : '';
     const file = resolve(root, relative);
     const segments = relative.split('/');
-    const allowed = relative === 'index.html' || /^(css|js|assets\/game)\//.test(relative);
+    const allowed = relative === 'index.html' || /^(css|js|assets\/(?:game|fish|images))\//.test(relative);
     if (!allowed || segments.some(s => s.startsWith('.') || s.includes('\\')) || !file.startsWith(root + sep)) {
       res.writeHead(404).end(); return;
     }

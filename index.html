@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/game-hud.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/visual-v14.css">
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -17,6 +18,7 @@
     <!-- 主頁面（開始畫面） -->
     <section id="start-screen" class="start-screen" aria-label="遊戲主頁面">
       <div class="start-card">
+        <div class="edition">FISHING PARADISE · V1.4.1</div>
         <div class="start-badge">自然沉浸式網頁垂釣體驗</div>
         <h1 class="start-title">悠然釣境</h1>
         <p class="start-subtitle">湖光山色 · 靜候魚訊</p>
@@ -53,6 +55,7 @@
     <div id="game-hud" class="game-hud is-hidden" aria-hidden="true">
       <header class="top-hud">
         <div class="hud-left">
+          <div class="hud-brand"><strong>悠然釣境</strong><small>FISHING PARADISE</small></div>
           <div class="hud-pill location-pill" title="目前釣魚地點">
             <span class="pill-dot"></span>
             <span id="hud-location-name">晨曦微光池</span>
@@ -66,14 +69,17 @@
 
         <div class="hud-right">
           <div class="hud-pill stat-pill" title="已捕獲魚數">
-            <span class="stat-label">魚獲</span>
+            <span class="stat-label">魚籠</span>
             <span id="hud-catch-count" class="stat-value">0</span>
           </div>
           <div class="hud-pill stat-pill stat-pill-gold" title="累積金幣">
             <span class="stat-label">金幣</span>
             <span id="hud-coins" class="stat-value">0</span>
           </div>
-          <button id="btn-hud-quality" class="btn-pill-action" type="button" title="切換畫質設定">
+          <button id="btn-view" class="btn-pill-action" type="button">視角：水面</button>
+          <button id="btn-shop" class="btn-pill-action" type="button">釣具商店</button>
+          <button id="btn-collection" class="btn-pill-action" type="button">圖鑑 / 魚籠</button>
+          <details class="hud-settings"><summary aria-label="更多設定">⋯</summary><div class="settings-panel"><button id="btn-hud-quality" class="btn-pill-action" type="button" title="切換畫質設定">
             畫質：高
           </button>
           <button id="btn-hud-tutorial" class="btn-pill-action" type="button" title="查看操作教學">
@@ -81,7 +87,7 @@
           </button>
           <button id="btn-back-home" class="btn-icon" type="button" title="返回主畫面" aria-label="返回主畫面">
             ⌂
-          </button>
+          </button></div></details>
         </div>
       </header>
 
@@ -145,7 +151,7 @@
       <footer class="bottom-controls">
         <button id="main-action-btn" class="action-btn state-idle" type="button">
           <span id="action-btn-title" class="action-btn-title">長按拋竿</span>
-          <span id="action-btn-sub" class="action-btn-sub">長按蓄力後放開拋出</span>
+          <span id="action-btn-sub" class="action-btn-sub">Hold to Cast</span>
         </button>
       </footer>
     </div>
@@ -225,6 +231,7 @@
         </div>
 
         <div class="modal-actions">
+          <button id="btn-sell-catch" class="btn-primary" type="button">出售魚獲</button>
           <button id="btn-result-continue" class="btn-primary" type="button">繼續垂釣</button>
         </div>
       </div>
@@ -233,9 +240,14 @@
 
   <!-- 依相依順序載入原生模組（支援直接靜態開啟與 GitHub Pages 部署） -->
   <script defer src="js/config/game-config.js"></script>
+  <script defer src="js/config/fish-data.js"></script>
+  <script defer src="js/systems/storage-system.js"></script>
+  <script defer src="js/systems/fish-renderer.js"></script>
   <script defer src="js/systems/scene-renderer.js"></script>
   <script defer src="js/systems/fishing-engine.js"></script>
   <script defer src="js/ui/ui-manager.js"></script>
   <script defer src="js/main.js"></script>
+<dialog id="collection-dialog"><div class="collection-header"><h2>湖畔收藏</h2><button id="close-collection" type="button">關閉</button></div><div id="collection-content"></div></dialog>
+<dialog id="shop-dialog"><div class="collection-header"><h2>湖畔釣具店</h2><button id="close-shop" type="button">關閉</button></div><p id="shop-message" role="status"></p><div id="shop-content"></div></dialog>
 </body>
 </html>

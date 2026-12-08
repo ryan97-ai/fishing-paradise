@@ -1,0 +1,12 @@
+[
+  "desktop: startup PASS",
+  "desktop: settings, views, shop, collection PASS",
+  "desktop: cast PASS",
+  "desktop: bite, fight, catch, sell and storage serialization via test shim PASS",
+  "desktop: page errors and missing assets: []",
+  "mobile: startup PASS",
+  "mobile: settings, views, shop, collection PASS",
+  "mobile: cast PASS",
+  "mobile: bite timeout, retry PASS",
+  "mobile: page errors and missing assets: []"
+]

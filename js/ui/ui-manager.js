@@ -149,10 +149,10 @@
 
       switch (phase) {
         case S.IDLE:
-          els.statusBanner.textContent = '長按下方按鈕、湖面或空白鍵蓄力，放開拋竿';
+          els.statusBanner.textContent = '長按操作鈕或空白鍵蓄力，放開即可拋竿';
           els.actionBtn.classList.add('state-idle');
           els.actionBtnTitle.textContent = '長按拋竿';
-          els.actionBtnSub.textContent = '長按蓄力後放開拋出';
+          els.actionBtnSub.textContent = 'Hold to Cast';
           break;
 
         case S.CHARGING:
@@ -251,7 +251,7 @@
     }
 
     updateTopStats(stats) {
-      this.els.catchCount.textContent = String(stats.catchCount);
+      this.els.catchCount.textContent = String(stats.bagCount);
       this.els.coins.textContent = String(stats.coins);
     }
 
@@ -264,7 +264,8 @@
         els.resultBadge.textContent = result.fish.rarity;
         els.resultBadge.classList.add(`rarity-${result.fish.rarityKey}`);
         els.resultCard.classList.add(`effect-${result.fish.rarityKey}`);
-        els.resultTitle.textContent = '成功捕獲！';
+        els.resultTitle.textContent = result.fish.name;
+        document.getElementById('btn-sell-catch').hidden = false;
         els.resultSubtitle.textContent = result.message;
 
         els.resultPreviewBox.classList.remove('is-hidden');
@@ -274,15 +275,16 @@
         els.resultSpecies.textContent = result.fish.name;
         els.resultRarity.textContent = result.fish.rarity;
         els.resultMeasure.textContent = `${result.length.toFixed(1)} cm / ${result.weight.toFixed(2)} kg`;
-        els.resultReward.textContent = `+${result.value} 金幣 · +${result.exp} 經驗`;
+        els.resultReward.textContent = `價值 ${result.value} 金幣 · +${result.exp} 經驗`;
 
         els.resultModal.classList.remove('is-hidden');
-        this._drawStarterFishPreview(result.fish);
+        FP.FishRenderer.drawSpeciesPreview(els.resultFishCanvas, result.fish);
       } else {
         els.resultBadge.textContent = '垂釣失敗';
         els.resultBadge.classList.add('rarity-failed');
         els.resultCard.classList.add('effect-failed');
         els.resultTitle.textContent = '魚兒跑掉了';
+        document.getElementById('btn-sell-catch').hidden = true;
         els.resultSubtitle.textContent = result.message;
 
         els.resultPreviewBox.classList.add('is-hidden');

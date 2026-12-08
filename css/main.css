@@ -481,3 +481,31 @@ body {
   display: flex;
   justify-content: center;
 }
+/* V1.1 魚獲展示與收藏 */
+.result-fish-preview-box {height:clamp(125px,25vh,220px);background:radial-gradient(ellipse at 50% 45%,#47756b66, #071a1bcc 75%);border:0;}
+.result-details .detail-box:nth-child(-n+2){display:none;}
+.result-card .modal-actions {display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+[hidden]{display:none!important;}
+#collection-dialog {width:min(640px,94vw);max-height:85dvh;overflow:auto;background:#102b27;color:#f0eee0;border:1px solid #7e987c;border-radius:18px;padding:20px;}
+#collection-dialog::backdrop {background:#031512bb;backdrop-filter:blur(5px);}
+.collection-header,.bag-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.collection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:12px 0 20px;}
+.collection-grid article{background:#ffffff09;border:1px solid #ffffff20;border-radius:12px;padding:8px;display:grid;gap:5px;text-align:center;}
+.collection-grid canvas{width:100%;height:80px;}.collection-grid small{font-size:11px;color:#b4c9b9;}
+#collection-dialog button{border:1px solid #b9a16b;border-radius:9px;background:#b99a4c;color:#14221c;padding:8px;cursor:pointer;}
+.bag-row{padding:8px 0;border-bottom:1px solid #ffffff20;}
+.start-screen {background:linear-gradient(90deg,rgba(5,22,21,.70),rgba(5,22,21,.25)),url('../assets/images/morning_above_bg.jpg') center/cover no-repeat;}
+.start-card {backdrop-filter:blur(12px);background:rgba(10,31,27,.84);}
+/* V1.2 湖畔視覺精修 */
+.edition{font-size:.7rem;letter-spacing:.25em;color:#e6c58b;margin-bottom:18px}
+.start-card{border:1px solid #d4b77c77;background:linear-gradient(145deg,#102b25e8,#081a17c9);box-shadow:0 24px 90px #0008;}
+.start-title{font-family:Georgia,'Noto Serif TC',serif;letter-spacing:.13em;text-shadow:0 4px 22px #0008}
+.result-card{width:min(650px,94vw);background:radial-gradient(ellipse at 50% 35%,#24483b,#0a1c18 72%);border:1px solid #cdb47c66;}
+.result-fish-preview-box{height:clamp(160px,32vh,300px);background:radial-gradient(ellipse at 50% 45%,#8bab7b44,transparent 70%);}
+.result-title{font-family:Georgia,'Noto Serif TC',serif;font-size:clamp(1.8rem,5vw,2.7rem);letter-spacing:.1em}
+.result-details .detail-box{background:none;border:0;border-top:1px solid #c4b68744;border-radius:0;}
+#shop-dialog{width:min(640px,94vw);max-height:84dvh;overflow:auto;color:#eef2e8;background:#102821;border:1px solid #b59c65;border-radius:20px;padding:24px;}
+#shop-dialog::backdrop{background:#00110dc2;backdrop-filter:blur(6px)}
+.shop-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #ffffff22;}
+.shop-row>div{flex:1 1 180px}.shop-row small{display:block;color:#a8c3b5;line-height:1.5;margin-top:6px;}
+.shop-row button,#close-shop{border:1px solid #b59c65;border-radius:20px;background:#284139;color:#f4e4bc;padding:8px 14px;cursor:pointer;}.shop-row button:disabled{opacity:.5}.shop-row .refill{font-size:.75rem}#shop-message{color:#eac77d}

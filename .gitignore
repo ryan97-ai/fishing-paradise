@@ -4,3 +4,6 @@ test-results/
 artifacts/
 .env
 .env.*
+
+test-output/
+__pycache__/
